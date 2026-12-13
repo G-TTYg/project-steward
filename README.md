@@ -7,6 +7,13 @@ facts in their canonical files, and hand off maintainable work across sessions.
 
 Its identity is project stewardship. Long-running checkpoints and handoffs are support tools, not the center of the skill.
 
+Project Steward starts with a [model of the full requested behavior](project-steward/references/operating-patterns.md#requirements-model).
+When requirements conflict, it asks you to resolve the conflict. When details
+are missing, it asks whether you want to supply them or delegate the choice.
+The [first working slice](project-steward/references/operating-patterns.md#vertical-slices)
+can be small while establishing contracts and tests for the complete feature.
+Completion is measured against the full agreed scope.
+
 Current release: `v0.4.0` (schema v3). See [changes and compatibility](CHANGELOG.md).
 Licensed under [MIT](LICENSE); the exported package carries the same license notice.
 

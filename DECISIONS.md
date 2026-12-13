@@ -1,5 +1,20 @@
 # Decisions
 
+## 2026-12-13 — Requirements And Completion Across Slices
+
+Project Steward uses a testable model of the agreed outcome to decide when
+implementation can start and when delivery is complete. A passing example can
+hide contradictory requirements or leave a boundary undefined. Tests of current
+behavior alone cannot decide user intent. The user resolves conflicts and decides
+whether to delegate missing requirements. Engineering choices that preserve the
+agreed contract remain with the agent.
+
+Proportionality controls process cost. A first working slice reduces integration
+risk when it exercises the contracts the rest of the feature will use. Optimizing
+for the smallest patch can instead transfer avoidable rework to later slices.
+Design for known changes from the outset and measure completion across all
+agreed capabilities. Speculative features remain outside scope.
+
 ## 2026-10-29: Collected Evidence And Host-neutral Integration
 
 Keep `long_work.py` non-executing. An optional explicit-argv adapter collects exit,

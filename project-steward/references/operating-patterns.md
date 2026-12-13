@@ -43,13 +43,55 @@ caller report, an execution observed by a collector, and independent CI/environm
 confirmation. Each establishes only its own scope. The recovery recorder accepts
 reports and claimed external provenance; it does not elevate them to certified facts.
 
+## Requirements Model
+
+Start from the desired behavior and refine the model as you inspect the project.
+Choose a representation that exposes omissions. Use predicates for validation,
+a decision table for interacting rules, a state machine for workflows, or
+preconditions and postconditions for a transformation. Plain language is enough
+when it states a precise, testable condition.
+
+1. Define the supported inputs, units, states, actors, and observable results.
+   Include relevant side effects, failures, and guarantees across operations.
+   Distinguish confirmed constraints from assumptions and current behavior.
+2. Check that the constraints can hold together. For each important case, ask
+   which outcomes they permit. Include equality, empty or invalid inputs,
+   interacting options, and interrupted transitions where relevant. An explicit
+   rejection can itself be the required result.
+3. Look for a case that exposes a contradiction or two plausible interpretations
+   with different observable results. Check source scope and version first.
+   Resolve conflicts before filling gaps that depend on them. Group related
+   questions and give the user the smallest example that distinguishes the choices.
+4. Turn the resolved cases into acceptance checks, including failure paths and
+   preserved behavior. Revisit dependent decisions when the model changes.
+
+One useful model is `A(c) = { y | y satisfies every applicable rule for case c }`.
+An empty set exposes a conflict. Multiple outcomes reveal a gap when the choice
+matters to the requested behavior and the user has left it unresolved. A contract
+can also deliberately allow several outcomes, such as any order for a set.
+
+For an upload limit, let `s` be the file size in bytes and `L` the configured
+limit. Assume the file passes all other checks.
+
+| Evidence | Action before implementation |
+| --- | --- |
+| The project must keep a spec requiring `s < L` and the user also requires accepting `s = L`. | “At exactly the limit the spec rejects the file and your request accepts it. Should we revise the spec to allow equality or keep the strict limit?” |
+| Both sources agree below and above the limit but leave equality open. | “I recommend accepting equality so users can upload the full advertised maximum. Should I fill in this detail using my judgment within the agreed rules, or would you like to specify the boundary yourself?” |
+| The user explicitly requests replacing the old strict limit with `s <= L`. | The change resolves the old rule. Update the affected implementation, docs, and checks for `L - 1`, `L`, and `L + 1` for positive integer limits. |
+
+Different implementations of the same agreed behavior are ordinary engineering
+choices. For a delegated gap, select the option best supported by existing
+contracts, compatibility, and maintainability. Make the assumption visible.
+If the user elects to supply details, wait for those details. Silence leaves
+the question open.
+
 ## Planning Patterns
 
 ### Self-contained plan
 
 Write a plan that a fresh coding agent could execute without remembering the chat:
 
-- goal and acceptance criteria;
+- full goal, resolved requirements, and acceptance checks for each capability;
 - exact project root and relevant subprojects;
 - constraints from project instructions;
 - facts discovered with file paths or command outputs;
@@ -71,13 +113,26 @@ Use this order for unfamiliar systems:
 2. Locate the relevant owner/entrypoint through an existing route or scoped filename/symbol search.
 3. Inspect the affected runtime path and contracts, following dependencies when needed.
 4. Query the relevant tests/configuration to establish a verification path.
-5. Choose the design when those questions are answered; widen the scope if a real boundary remains unresolved.
+5. Reconcile the model with the evidence and clarify unresolved requirements before selecting a design.
 
 Avoid designing from filenames alone. Prefer evidence from code, tests, docs, and runtime output.
 
 ### Vertical slices
 
-Prefer a small end-to-end working path over a large partial rewrite. Good slices often look like:
+Map the full agreed feature to its inputs, rules, interfaces, persistence, and
+failure paths as applicable. Identify where future changes will land and which
+contracts need to stay stable. Choose a first end-to-end path that exercises a
+real integration risk. Keep its scope small when useful and its design suitable
+for the complete feature.
+
+For example, if both interactive and batch uploads are required, the first slice
+can validate one interactive upload. Put the size rule in a shared validator
+with a testable result so the batch path can reuse it without depending on the UI.
+Then implement batch handling and verify both paths agree on the boundary and
+report failures appropriately. A batch queue or plugin system needs its own
+justification.
+
+Other examples of work that can be verified independently include these steps.
 
 - add a failing reproduction, then fix one path;
 - introduce an adapter behind an existing interface, then move callers;
@@ -166,7 +221,7 @@ For hard failures:
 2. Minimize the reproduction.
 3. Compare with the closest passing path.
 4. Inspect recent changes and dependency/config boundaries.
-5. Try the smallest reversible fix.
+5. Test the diagnosis with a reversible change. Verify that the final fix addresses the cause across affected paths.
 
 Write the reproduction into the run log if another agent might need it.
 

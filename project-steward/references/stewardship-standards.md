@@ -269,11 +269,11 @@ Before final delivery, check:
 
 - Did you read project instructions and nearby code?
 - Did you identify existing patterns?
-- Did you avoid contradicting existing docs/specs?
+- Did you check the requirements together, resolve conflicts with the user, and distinguish delegated assumptions from confirmed facts?
 
 ### Design
 
-- Is the change the smallest maintainable solution that still preserves good layering?
+- Does the design support the full agreed behavior? Where will the next known capability fit, and which contracts can stay stable?
 - Are layers, module boundaries, and responsibilities clear?
 - Are cross-boundary interfaces/contracts explicit enough for future changes?
 - Can a maintainer trace each configurable or derived value to its source and change a rule in one place?
@@ -297,6 +297,7 @@ Before final delivery, check:
 ### Verification
 
 - Are tests added/updated near changed behavior?
+- Do the checks cover the agreed cases and interactions across the whole feature? Which capabilities, if any, remain unverified or incomplete?
 - Where behavior should vary, did you check a different input or setting that would expose a hardcoded answer?
 - Were relevant checks run?
 - Are unverified areas explicit?

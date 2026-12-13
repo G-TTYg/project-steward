@@ -55,6 +55,7 @@ Use the current request and these applicable instructions as the maintenance cor
 | Architecture, structure, hardcoding, readability, or comment standard? | `project-steward/references/stewardship-standards.md` | `Maintainable Implementation` or matching architecture/structure/comment heading |
 | Git ownership, staging, branch, or publication edge case? | `project-steward/references/git-stewardship.md` | matching Git workflow heading |
 | Creating a needed artifact? | `project-steward/references/templates.md` | `Template Index`, then only the selected skeleton |
+| Requirement modeling, clarification, or design beyond the first slice? | `project-steward/SKILL.md`, `project-steward/references/operating-patterns.md` | `Model And Clarify Requirements`, `Requirements Model`, `Vertical slices` |
 | Resuming a run? | `project-steward/references/operating-patterns.md` | `Selective Recovery` |
 | Install/update? | `README.md` | matching install/update section |
 | UI metadata? | `project-steward/agents/openai.yaml` | the relevant interface key |

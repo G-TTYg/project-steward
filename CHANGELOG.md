@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Model requirements before design. Ask users to resolve conflicts and decide
+  who fills gaps. Design the first working slice for maintenance and extension,
+  then verify the full agreed outcome.
 - Guide implementation and review toward clear domain rules, explicit value
   sources, and tests that expose hardcoded assumptions. Keep fixed values simple.
 

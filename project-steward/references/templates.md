@@ -118,8 +118,12 @@ Sizing reason:
 
 ### Goal
 
-Acceptance contract (keep only useful fields): requested outcome, authorized
-effects, preserved invariants, evidence that detects the primary risks, non-goals.
+Keep the fields useful for this plan.
+
+- Full requested outcome, authorized effects, and non-goals:
+- Model of inputs, states, constraints, invariants, outcomes, and failures:
+- Conflicts or gaps awaiting the user, confirmed decisions, and delegated assumptions:
+- Acceptance checks for the full outcome, including boundaries and interactions:
 
 ### Evidence And Next Queries
 
@@ -160,6 +164,7 @@ Retrieve only what the current step needs; this is not a file-reading checklist.
 
 ### Plan-To-Milestone Mapping
 
+- First working slice, contracts it establishes, and how remaining capabilities fit:
 - Every implementation step maps to a milestone/slice, or is marked as non-commit work:
 
 ### Milestones

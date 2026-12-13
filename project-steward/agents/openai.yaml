@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Steward"
-  short_description: "Keep project changes clear, verified, and resumable."
-  default_prompt: "Use $project-steward to retrieve task-relevant context on demand, preserve project boundaries and code intent, and deliver verified, resumable changes."
+  short_description: "Clarify requirements and build for long-term maintenance."
+  default_prompt: "Use $project-steward to model the full goal, clarify unresolved requirements with me, and deliver maintainable, verified changes that fit the project."
