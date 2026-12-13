@@ -52,7 +52,7 @@ Use the current request and these applicable instructions as the maintenance cor
 | Markdown responsibilities or project index shape? | [project-files.md](project-steward/references/project-files.md) | `Markdown Responsibilities`, `Index Contract` |
 | Recovery CLI or compatibility? | `project-steward/scripts/long_work.py`, `project-steward/references/recovery-state.md` | affected command/function, `Lifecycle And IDs`, `Portable Binding And Migration` |
 | State invariants, storage, or Git isolation? | `project-steward/scripts/steward_core/`, `tests/test_state.py`, `tests/test_storage.py`, `tests/test_git_ops.py`, `tests/test_recovery.py` | affected symbol/invariant; `Consistency And Repair`, `Git Commit Boundary` in recovery-state |
-| Architecture, structure, or comment standard? | `project-steward/references/stewardship-standards.md` | matching architecture/structure/comment heading |
+| Architecture, structure, hardcoding, readability, or comment standard? | `project-steward/references/stewardship-standards.md` | `Maintainable Implementation` or matching architecture/structure/comment heading |
 | Git ownership, staging, branch, or publication edge case? | `project-steward/references/git-stewardship.md` | matching Git workflow heading |
 | Creating a needed artifact? | `project-steward/references/templates.md` | `Template Index`, then only the selected skeleton |
 | Resuming a run? | `project-steward/references/operating-patterns.md` | `Selective Recovery` |

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Guide implementation and review toward clear domain rules, explicit value
+  sources, and tests that expose hardcoded assumptions. Keep fixed values simple.
+
 ## 0.4.0 — 2026-10-29
 
 - Add optional explicit-argv verification collection with bounded output,

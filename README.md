@@ -196,6 +196,7 @@ Fact placement is strict:
 Code and project-structure clarity are strict too:
 
 - Project structure should expose layer, feature, adapter, provider, artifact-type, verification-scope, or bounded-context ownership instead of dumping files into flat catch-all folders.
+- [Maintainable implementation](project-steward/references/stewardship-standards.md#maintainable-implementation) keeps values tied to their source and makes rules easy to read, change, and test.
 - Comments, docstrings, and module/file headers should capture non-obvious intent, module responsibility, invariants, external constraints, edge cases, risks, and public contracts close to the code.
 
 Task sizing is explicit:

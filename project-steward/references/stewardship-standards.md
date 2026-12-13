@@ -112,6 +112,33 @@ Rules:
 - Add a folder when it groups at least one real responsibility boundary or prevents foreseeable mixing; avoid empty ceremonial folders.
 - When moving files, preserve public imports through compatibility shims or migration notes if callers would otherwise break.
 
+## Maintainable Implementation
+
+Before embedding a value or adding a special case, ask what determines it and
+where a maintainer would change it. Trace the requirement beyond the example.
+
+| What determines the value? | Where it belongs |
+| --- | --- |
+| Request, file, or runtime data | Derive it from the actual input or pass it explicitly from the caller. |
+| Deployment or operator choice | Reuse the project's configuration mechanism. Validate at the boundary and preserve documented defaults. |
+| Business rule | Keep the decision in the domain code or policy that owns it. Share a rule when its callers must change together. |
+| Fixed protocol or mathematical invariant | Keep it near its use. Name it when its meaning or units would otherwise be unclear. |
+
+Moving a machine-specific path to a named constant still hardcodes the environment.
+Add a setting only when someone needs to control it. Leave obvious literals inline
+and keep unrelated rules independent even when their current values match.
+
+Use the project's vocabulary, explicit units, and direct control flow. Separate
+parsing and I/O from decisions when that makes the rule easier to read and test.
+Extract a function when its name explains a coherent operation or it removes
+duplicated logic.
+
+For example, if an upload policy allows files up to a configured limit, compare
+`file.size_bytes <= policy.max_upload_bytes` in the validator. The sample limit
+of 5 MiB can live in a test fixture. The number of bytes per MiB is fixed.
+Check that a file at the limit passes and one byte over fails, then vary the
+limit to catch a hidden dependency on the sample.
+
 ## Code Comment Standards
 
 Code comments are part of project stewardship. Documentation outside the code is not enough when the most precise fact lives next to a module boundary, branch, invariant, protocol translation, migration, or workaround.
@@ -249,6 +276,8 @@ Before final delivery, check:
 - Is the change the smallest maintainable solution that still preserves good layering?
 - Are layers, module boundaries, and responsibilities clear?
 - Are cross-boundary interfaces/contracts explicit enough for future changes?
+- Can a maintainer trace each configurable or derived value to its source and change a rule in one place?
+- Do names, units, and control flow make the decision clear without unnecessary indirection?
 - Is there unnecessary duplication?
 - Is any new dependency justified?
 - Are naming and file placement consistent?
@@ -268,6 +297,7 @@ Before final delivery, check:
 ### Verification
 
 - Are tests added/updated near changed behavior?
+- Where behavior should vary, did you check a different input or setting that would expose a hardcoded answer?
 - Were relevant checks run?
 - Are unverified areas explicit?
 - Is rollback or mitigation clear for risky changes?
